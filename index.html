@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Meu Treino</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Adicionando o link para o manifesto -->
+    <link rel="manifest" href="/manifest.json">
+</head>
+<body>
+
+<div class="topo">
+    <img src="logo.png" class="logo-destaque" alt="Logo Meu Treino">
+</div>
+
+<div class="container">
+
+    <h2>Cadastrar Aluno</h2>
+    <input type="text" id="nomeAluno" placeholder="Nome do aluno">
+    <button onclick="adicionarAluno()">Cadastrar</button>
+
+    <h2>Registrar Treino</h2>
+    <select id="selectAluno" onchange="mostrarHistorico()"></select>
+
+    <select id="selectCategoria" onchange="mostrarHistorico()">
+        <option value="A">Treino A</option>
+        <option value="B">Treino B</option>
+        <option value="C">Treino C</option>
+        <option value="D">Treino D</option>
+        <option value="E">Treino E</option>
+    </select>
+
+    <input type="text" id="exercicio" placeholder="Exercício">
+    <input type="number" id="peso" placeholder="Peso (kg)">
+    <input type="number" id="series" placeholder="Séries">
+    <input type="number" id="reps" placeholder="Repetições">
+    <button onclick="registrarTreino()">Salvar Treino</button>
+
+    <h2>Meta de Exercício</h2>
+    <input type="text" id="metaExercicio" placeholder="Ex: Supino">
+    <input type="number" id="metaPeso" placeholder="Peso meta (kg)">
+    <button onclick="salvarMeta()">Salvar Meta</button>
+
+    <h2>Histórico</h2>
+    <div class="tabela-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Aluno</th>
+                    <th>Cat.</th>
+                    <th>Exercício</th>
+                    <th>Peso</th>
+                    <th>Séries</th>
+                    <th>Reps</th>
+                    <th>Data</th>
+                    <th>Meta</th>
+                    <th>Excluir</th>
+                </tr>
+            </thead>
+            <tbody id="historico"></tbody>
+        </table>
+    </div>
+    <h2>Enviar Treino via WhatsApp</h2>
+    <button id="btnEnviarWhatsapp">Enviar Relatório Premium</button>
+
+    <h2>Ficha do Aluno</h2>
+    <button onclick="abrirTreinoNoCelularCompleto(document.getElementById('selectAluno').value)">
+        📋 Ficha de Treino
+    </button>
+
+    <h2>Apagar Treino por Categoria</h2>
+    <select id="selectApagarCategoria">
+        <option value="A">Treino A</option>
+        <option value="B">Treino B</option>
+        <option value="C">Treino C</option>
+        <option value="D">Treino D</option>
+        <option value="E">Treino E</option>
+    </select>
+    <button onclick="apagarTreinoCategoria()">Apagar Treino</button>
+
+    <h2>Excluir Aluno</h2>
+    <select id="selectExcluirAluno"></select>
+    <button onclick="excluirAluno()">Excluir Aluno</button>
+
+</div>
+
+<!-- OVERLAY FICHA DE TREINO -->
+<div id="overlayFicha" class="overlay-ficha" style="display:none;">
+    <div class="overlay-content">
+        <button class="btn-fechar" onclick="fecharFicha()">← Voltar</button>
+        <div id="conteudoFicha"></div>
+    </div>
+</div>
+
+
+<footer class="rodape">
+    <p>
+        Aplicação desenvolvida por <strong>Miqueias Soares da Silva</strong><br>
+        CEO e Criador do App <strong>Meu Treino</strong>
+    </p>
+</footer>
+
+<script src="js/script.js"></script>
+
+<!-- Registrando o Service Worker -->
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('/service-worker.js').then((registration) => {
+        console.log('Service Worker registrado com sucesso:', registration);
+      }).catch((error) => {
+        console.log('Falha ao registrar o Service Worker:', error);
+      });
+    });
+  }
+</script>
+</body>
+</html>
+
+</body>
+</html>

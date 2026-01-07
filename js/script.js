@@ -290,13 +290,13 @@ function enviarWhatsAppPremium() {
     const aluno = alunos[alunoIndex];
     if (!aluno.treinos.length) return alert("Este aluno não possui treinos registrados");
 
-    let treinoTexto = `💪 *Treino de ${aluno.nome}*\n====================\n\n`;
+    let treinoTexto = `💪 *Treino de ${aluno.nome}*\n\n`;
 
     ["A","B","C","D","E"].forEach(categoria => {
         const treinosFiltrados = aluno.treinos.filter(t => t.categoria === categoria);
         if (!treinosFiltrados.length) return;
 
-        treinoTexto += `🏷️ *Treino ${categoria}*\n--------------------\n`;
+        treinoTexto += `🏷️ *Treino ${categoria}*\n`;
 
         treinosFiltrados.forEach((t, i) => {
             const meta = obterMeta(aluno, t.exercicio);
@@ -306,20 +306,25 @@ function enviarWhatsAppPremium() {
             const metaTexto = meta ? `🎯 Meta: ${meta.pesoMeta}kg | ${metaStatus}` : metaStatus;
 
             treinoTexto += `${i + 1}. *${t.exercicio}*\n`;
-            treinoTexto += `   🏋️ Peso: ${t.peso}kg | 🔁 Séries: ${t.series} | 🔂 Reps: ${t.reps}\n`;
+            treinoTexto += `   Peso: ${t.peso}kg | Séries: ${t.series} | Reps: ${t.reps}\n`;
             treinoTexto += `   ${metaTexto}\n`;
-            treinoTexto += `   📅 Data: ${t.data}\n`;
-            treinoTexto += `--------------------\n`;
+            treinoTexto += `   📅 ${t.data}\n\n`;
         });
-
-        treinoTexto += `\n`;
     });
 
     treinoTexto += `📌 Boa sorte e bons treinos! 💪`;
 
-    const url = `https://wa.me/?text=${encodeURIComponent(treinoTexto)}`;
+    // Detecta se é mobile ou PC
+    const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+    // Usa link certo para cada caso
+    const url = isMobile 
+        ? "https://wa.me/?text=" + encodeURIComponent(treinoTexto) 
+        : "https://web.whatsapp.com/send?text=" + encodeURIComponent(treinoTexto);
+
     window.open(url, "_blank");
 }
+
 
 // INIT
 window.onload = () => {
